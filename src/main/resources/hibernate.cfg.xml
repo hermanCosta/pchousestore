@@ -1,0 +1,35 @@
+<hibernate-configuration>
+    <session-factory>
+        <!-- Configurações do banco de dados -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/PC_HOUSE_STORE</property>
+        
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">hellmans</property>
+
+        <!-- Dialeto do banco de dados -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>
+
+        <!-- Outras configurações -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Mapeamento das entidades -->
+         <mapping class="com.pchousestore.Model.Company"/>
+        <mapping class="com.pchousestore.Model.Customer"/>
+        <mapping class="com.pchousestore.Model.Deposit"/>
+        <mapping class="com.pchousestore.Model.Device"/>
+        <mapping class="com.pchousestore.Model.Employee"/>
+        <mapping class="com.pchousestore.Model.Fault"/>
+        <mapping class="com.pchousestore.Model.OrderFault"/>
+        <mapping class="com.pchousestore.Model.OrderModel"/>
+        <mapping class="com.pchousestore.Model.OrderNote"/>     
+        <mapping class="com.pchousestore.Model.OrderPayment"/>            
+        <mapping class="com.pchousestore.Model.OrderProdServ"/>       
+        <mapping class="com.pchousestore.Model.Person"/>                        
+        <mapping class="com.pchousestore.Model.ProductService"/>
+        <mapping class="com.pchousestore.Model.Refurb"/>
+        <mapping class="com.pchousestore.Model.RepairOrder"/>
+    </session-factory>
+</hibernate-configuration>

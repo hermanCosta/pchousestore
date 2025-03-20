@@ -1,0 +1,84 @@
+package com.pchousestore.DAO;
+
+import com.pchousestore.Model.OrderModel;
+import com.pchousestore.Model.OrderProdServ;
+import com.pchousestore.Utils.HibernateUtil;
+import java.util.List;
+import org.hibernate.HibernateException;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.query.Query;
+
+public class OrderProdServDAO {
+
+    Session _session = null;
+    SessionFactory _sessionFactory = HibernateUtil.getSessionFactory();
+    Transaction _transaction;
+    List<OrderProdServ> _listOrderProdServ;
+
+    public long addOrderProdServDAO(OrderProdServ pOrderProdServ) {
+        long idOrderProdServAdded = 0;
+
+        try {
+            _session = _sessionFactory.openSession();
+            _transaction = _session.beginTransaction();
+            idOrderProdServAdded = (long) _session.save(pOrderProdServ);
+            _transaction.commit();
+        } catch (HibernateException e) {
+            if (_transaction != null) _transaction.rollback();
+            System.out.println("Error Hibernate: " + e.getMessage());
+        } finally {
+            if (_session != null) {
+                _session.close();
+            }
+        }
+
+        return idOrderProdServAdded;
+    }
+
+    public List<OrderProdServ> getOrderProdServDAO(OrderModel pOrder) {
+        try {
+            _session = _sessionFactory.openSession();
+            _transaction = _session.beginTransaction();
+            Query query = _session.createQuery("FROM OrderProdServ O WHERE O.order = :pOrder")
+                    .setParameter("pOrder", pOrder);
+
+            _listOrderProdServ = query.getResultList();
+            _transaction.commit();
+        } catch (HibernateException e) {
+            if (_transaction != null) _transaction.rollback();
+            System.out.println("Error Hibernate: " + e.getMessage());
+        } finally {
+            if (_session != null) {
+                _session.close();
+            }
+        }
+
+        return _listOrderProdServ;
+    }
+    
+    public long deleteOrderProdServDAO(long pIdOrderProdServ) {
+        long result = 0;
+        try {
+            _session = _sessionFactory.openSession();
+            _transaction = _session.beginTransaction();
+            
+            Query query = _session.createQuery("DELETE FROM OrderProdServ O WHERE O.idOrderProdServ = :pIdOrderProdServ")
+                    .setParameter("pIdOrderProdServ", pIdOrderProdServ);
+            
+            result = query.executeUpdate();
+            _transaction.commit();
+            
+        } catch (Exception e) {
+            if (_transaction != null) _transaction.rollback();
+            System.out.println("Error Hibernate: " + e.getMessage());
+        } finally {
+            if (_session != null) {
+                _session.close();
+            }
+        }
+        
+        return result;
+    } 
+}
